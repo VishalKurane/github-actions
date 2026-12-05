@@ -1,0 +1,33 @@
+# 1. WORKFLOW LEVEL (Top-level settings)
+name: CI Pipeline               # Display name in the GitHub Actions tab
+
+# 2. TRIGGER / EVENTS (When does this run?)
+on:
+  push:
+    branches: [ main ]          # Runs on push to main
+  pull_request:                 # Runs on pull requests
+
+# 3. GLOBAL VARIABLES (Optional: available to all jobs)
+env:
+  NODE_ENV: production
+
+# 4. JOBS (What machines run and what do they do? Jobs run in parallel by default)
+jobs:
+  build-and-test:               # Job ID (custom name)
+    name: Run Tests             # Display name for this job
+    runs-on: ubuntu-latest      # The virtual machine (OS) to use
+
+    # 5. STEPS (Sequential tasks executed from top to bottom inside the job)
+    steps:
+      - name: Checkout code     # Step 1: Download your repo code onto the runner
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js     # Step 2: Use a pre-built community action
+        uses: actions/setup-node@v4
+        with:                   # Inputs passed to the action
+          node-version: '20'
+
+      - name: Install & Test    # Step 3: Run terminal commands directly
+        run: |
+          npm install
+          npm test
